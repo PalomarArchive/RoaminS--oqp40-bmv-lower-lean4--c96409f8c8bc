@@ -1,0 +1,216 @@
+{
+  "schema": "antigravity-oneshot-publish/v1",
+  "generated_date": "2026-12-13",
+  "anti_duplicate_doi_policy": {
+    "rule": "Mint at most ONE software DOI (Zenodo) and ONE canonical preprint/paper DOI (choose arXiv OR Valency OR HAL-DOI). Cross-link all other platforms via URL/SWHID without minting competing DOIs for the same manuscript.",
+    "recommended_stack": [
+      "1. GitHub (public repo + CITATION.cff) [Code/Source]",
+      "2. Palomar Registry (Lean 4 kernel verification + immutable proof record) [Formal Verification]",
+      "3. Zenodo (GitHub Release -> permanent Software DOI via .zenodo.json) [Software Archive]",
+      "4. Software Heritage (codemeta.json -> intrinsic SWHID via GitHub/HAL) [Code Preservation]",
+      "5. Primary Preprint (PICK ONE canonical Paper DOI): arXiv (+ HAL mirror/cross-link) OR HAL/Valency if arXiv endorsement is pending"
+    ],
+    "avoid_redundant_multi_spam": [
+      "Do not submit identical drafts simultaneously to arXiv + Preprints.org + Qeios + Research Square + Valency.",
+      "Use Research Square primarily when tied to a Springer Nature journal In Review submission.",
+      "Use Figshare only as an alternative to Zenodo (not both for the same software release)."
+    ]
+  },
+  "canonical_metadata": {
+    "title": "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices min(n,m) <= 2 and d <= 2, and 3x3 Word Obstruction in Lean 4",
+    "authors": [
+      "Romain Kocupyr"
+    ],
+    "contact_email": "rkocupyr@gmail.com",
+    "license": "Apache-2.0",
+    "version": "v1.0.0",
+    "date": "2026-12-13",
+    "repository": "https://github.com/RoaminS/oqp40-bmv-lower-lean4",
+    "commit": "",
+    "palomar_id": null,
+    "arxiv_categories": [
+      "math-ph",
+      "math.FA",
+      "quant-ph"
+    ],
+    "msc2020": [
+      "15A42",
+      "15A45",
+      "81P45"
+    ],
+    "hal_domains": [
+      "math.math-fa",
+      "phys.qphy"
+    ],
+    "abstract": "We present a self-contained Lean 4 (v4.36.0) formalization of ten comparator-checked theorems addressing the lower-bound half of Open Quantum Problem 40 (OpenQuantumProblem40. refined_ bmv. parts. lower in google-deepmind/ formal-conjectures), using verbatim definitions wordTraceSum and wordTraceAverage. First, we prove the general power Golden--Thompson / Araki--Lieb--Thirring inequality $\\RePart\\tr\\exp(k(X+Y)) \\le \\RePart\\tr((\\exp X \\exp Y)^k)$ for all Hermitian matrices $X, Y \\in M_d(\\C)$ and integers $k \\ge 1$ via reflection positivity on words of length $2k$ and a derivative-matched Lie--Trotter product limit, together with its fractional positive-definite form $\\RePart\\tr\\exp(n\\log A + m\\log B) \\le \\RePart\\tr((A^{n/m}B)^m)$. Second, through a unified tangent inequality ($\\exp u \\ge 1 + u$) on closed matrix paths in a unitary eigenbasis of $A$, we certify both complete infinite slices of the refined BMV lower bound: $\\min(n, m) \\le 2$ in arbitrary dimension $d$ (with a stronger word-by-word bound for every $(n, 2)$ word) and $d \\le 2$ for arbitrary $n, m \\in \\N$, alongside the general-dimension eigenbasis-nonnegative slice. Third, we certify an explicit integer positive definite $3 \\times 3$ boundary obstruction at $(d, n, m) = (3, 3, 3)$ satisfying $\\RePart\\tr(A^2 B^2 A B) = -133 < 0 < \\RePart\\tr\\exp(3\\log A + 3\\log B)$ and $\\RePart\\tr((AB)^3) = 36 > 0$, proving that word-by-word positivity fails strictly at the first case outside both slices. The general case $d \\ge 3$, $\\min(n, m) \\ge 3$ remains open, and no claim of informal priority is made over prior paper proofs (notably H\\\"agele \\cite{Hagele2026}). All ten declarations compile with zero sorry, zero warnings in proof modules, and exclusively standard Lean axioms.",
+    "ai_assistance_disclosure": "Formulated, proved, and audited with AI assistance (Codex/Gemini) directed by Romain Kocupyr; every formal theorem is deterministically kernel-checked in Lean 4.36.0.",
+    "references": [
+      {
+        "title": "Monotonic converging variational approximations to the functional integrals in quantum statistical mechanics",
+        "authors": [
+          "Daniel Bessis",
+          "Pierre Moussa",
+          "Marcel Villani"
+        ],
+        "identifier": "https://doi.org/10.1063/1.522463",
+        "relationship": "background"
+      },
+      {
+        "title": "Lower bounds for the Helmholtz function",
+        "authors": [
+          "Sidney Golden"
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRev.137.B1127",
+        "relationship": "background"
+      },
+      {
+        "title": "Inequality with applications in statistical mechanics",
+        "authors": [
+          "Colin J. Thompson"
+        ],
+        "identifier": "https://doi.org/10.1063/1.1704727",
+        "relationship": "background"
+      },
+      {
+        "title": "Equivalent forms of a conjecture of Bessis, Moussa, and Villani",
+        "authors": [
+          "Elliott H. Lieb",
+          "Robert Seiringer"
+        ],
+        "identifier": "https://doi.org/10.1023/B:JOSS.0000019811.15510.27",
+        "relationship": "background"
+      },
+      {
+        "title": "Proof of the BMV conjecture",
+        "authors": [
+          "Herbert R. Stahl"
+        ],
+        "identifier": "https://doi.org/10.1007/s11511-013-0104-z",
+        "relationship": "background"
+      },
+      {
+        "title": "One-parameter counterexamples to the refined Bessis-Moussa-Villani conjecture",
+        "authors": [
+          "Hyunho Cha",
+          "Jungwoo Lee"
+        ],
+        "identifier": "arXiv:2603.19927",
+        "relationship": "background"
+      },
+      {
+        "title": "On the lower bound of the refined Bessis-Moussa-Villani conjecture: proof of the cases S_{6,3} and S_{7,3} for 3x3 matrices",
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "identifier": "arXiv:2611.00129",
+        "relationship": "background"
+      },
+      {
+        "title": "Formal Conjectures: OpenQuantumProblems/40.lean",
+        "authors": [
+          "The Formal Conjectures Authors"
+        ],
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/40.lean",
+        "relationship": "background"
+      },
+      {
+        "title": "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices, and Sharp 3x3 Obstruction in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
+        "authors": [
+          "Romain Kocupyr"
+        ],
+        "identifier": "https://github.com/RoaminS/oqp40-bmv-lower-lean4/blob/main/paper/PAPER_NOTE.pdf",
+        "relationship": "formalizes"
+      }
+    ]
+  },
+  "platforms": {
+    "palomar_registry": {
+      "role": "formal_verification",
+      "mints_conflicting_doi": false,
+      "url": "https://submit.palomar-registry.org/",
+      "files": [
+        "formalization.yaml",
+        "comparator.json",
+        "Challenge.lean",
+        "Solution.lean"
+      ],
+      "commit": ""
+    },
+    "zenodo": {
+      "role": "software_doi",
+      "mints_conflicting_doi": false,
+      "url": "https://zenodo.org/account/settings/github/",
+      "files": [
+        ".zenodo.json",
+        "CITATION.cff"
+      ],
+      "trigger": "gh release create v1.0.0 --repo RoaminS/oqp40-bmv-lower-lean4"
+    },
+    "software_heritage": {
+      "role": "intrinsic_swhid",
+      "mints_conflicting_doi": false,
+      "url": "https://archive.softwareheritage.org/save/",
+      "files": [
+        "codemeta.json"
+      ],
+      "save_code_now_url": "https://archive.softwareheritage.org/save/origin/https://github.com/RoaminS/oqp40-bmv-lower-lean4/visit/type/git/"
+    },
+    "hal": {
+      "role": "preprint_or_arxiv_mirror_cnrs_inria",
+      "mints_conflicting_doi": false,
+      "url": "https://hal.science/submit/index",
+      "sword_endpoint": "https://api.archives-ouvertes.fr/sword/hal/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/HAL_TEI.xml",
+        "codemeta.json"
+      ],
+      "domains": [
+        "math.math-fa",
+        "phys.qphy"
+      ],
+      "note": "No arXiv endorsement barrier; supports both preprint PDF and software deposit linked to Software Heritage."
+    },
+    "arxiv": {
+      "role": "canonical_preprint_gold_standard",
+      "mints_conflicting_doi": true,
+      "url": "https://arxiv.org/submit",
+      "files": [
+        "paper/arxiv_v1.tar.gz"
+      ],
+      "primary_category": "math-ph",
+      "cross_lists": [
+        "math.FA",
+        "quant-ph"
+      ]
+    },
+    "valency": {
+      "role": "instant_doi_ai_review_alternative",
+      "mints_conflicting_doi": true,
+      "url": "https://www.valency.io/publishing/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/PUBLISH_MANIFEST.json"
+      ],
+      "note": "Instant DOI + automated AI review (OCRS) + live DOI/arXiv citation check; use as primary preprint DOI if not submitting to arXiv, or link existing arXiv/Zenodo DOI to avoid duplicate DOIs."
+    },
+    "optional_backups_use_only_if_needed": {
+      "figshare": {
+        "url": "https://figshare.com/",
+        "note": "Backup software/data DOI only if not using Zenodo."
+      },
+      "preprints_org": {
+        "url": "https://www.preprints.org/",
+        "note": "MDPI-backed 24h preprint DOI; avoid duplicating if already posting to arXiv or Valency."
+      },
+      "research_square": {
+        "url": "https://www.researchsquare.com/",
+        "note": "Best used via Springer Nature In Review journal integration."
+      },
+      "qeios": {
+        "url": "https://www.qeios.com/",
+        "note": "Open post-publication review platform; avoid duplicating canonical arXiv/HAL preprints."
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem40.golden_thompson_pow",
+    "OpenQuantumProblem40.alt_golden_thompson",
+    "OpenQuantumProblem40.wordTraceAverage_comm",
+    "OpenQuantumProblem40.refined_bmv_lower_zero_right",
+    "OpenQuantumProblem40.refined_bmv_lower_one_right",
+    "OpenQuantumProblem40.refined_bmv_lower_two_right_word",
+    "OpenQuantumProblem40.refined_bmv_lower_min_le_two",
+    "OpenQuantumProblem40.refined_bmv_lower_nonneg_eigenbasis",
+    "OpenQuantumProblem40.refined_bmv_lower_dim_le_two",
+    "OpenQuantumProblem40.word_lower_bound_fails_dim3_three_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

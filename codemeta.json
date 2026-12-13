@@ -1,0 +1,41 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices min(n,m) <= 2 and d <= 2, and 3x3 Word Obstruction in Lean 4",
+  "description": "Self-contained Lean 4 (v4.36.0) formalization of 10 comparator-checked theorems under namespace OpenQuantumProblem40, using verbatim definitions wordTraceSum and wordTraceAverage from google-deepmind/formal-conjectures (FormalConjectures/OpenQuantumProblems/40.lean). Establishes: (1) the general power Golden-Thompson / Araki-Lieb-Thirring inequality tr(exp(k(X + Y))) <= tr((exp X exp Y)^k) for all dimensions d and integers k >= 1 via reflection positivity on 2k-words and a derivative-matched Lie-Trotter limit, together with its fractional positive-definite form tr(exp(n log A + m log B)) <= tr((A^(n/m) B)^m); (2) both complete infinite slices of OpenQuantumProblem40.refined_bmv.parts.lower—namely min(n, m) <= 2 for arbitrary dimension d (including the stronger word-by-word bound for every (n, 2) word and wordTraceAverage_comm) and d <= 2 for arbitrary n, m—plus the general-dimension eigenbasis-nonnegative slice, all unified through a closed-path tangent inequality (exp(u) >= 1 + u) in an eigenbasis of A; and (3) the sharp boundary obstruction at the first case outside both slices (d = 3, n = m = 3), witnessed by explicit integer positive definite 3x3 matrices A, B at t = 13 with Re tr(A^2 B^2 A B) = -133 < 0 < tr(exp(3 log A + 3 log B)) and Re tr((AB)^3) = 36 > 0. The general lower bound for d >= 3 and min(n, m) >= 3 remains open, and Daniel Hagele's d = 3 rational Bernstein certificates (arXiv:2611.00129) are not formalized here; no claim of informal mathematical priority is made.",
+  "version": "v1.0.0",
+  "datePublished": "2026-12-13",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "runtimePlatform": "leanprover/lean4:v4.36.0",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Romain",
+      "familyName": "Kocupyr"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Formal Verification",
+    "Mathlib",
+    "Palomar Registry",
+    "math-ph",
+    "math.FA",
+    "quant-ph",
+    "15A42",
+    "15A45",
+    "81P45"
+  ],
+  "developmentStatus": "active",
+  "codeRepository": "https://github.com/RoaminS/oqp40-bmv-lower-lean4",
+  "url": "https://github.com/RoaminS/oqp40-bmv-lower-lean4",
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "name": "Comparator-checked Lean 4 formalization (10 declarations)",
+    "url": "https://github.com/RoaminS/oqp40-bmv-lower-lean4/blob/main/paper/PAPER_NOTE.pdf"
+  }
+}

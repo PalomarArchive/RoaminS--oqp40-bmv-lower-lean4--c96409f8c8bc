@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use or cite this Lean 4 formalization, please cite it using the metadata
+  below.
+type: software
+title: 'Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson,
+  Infinite Slices min(n,m) <= 2 and d <= 2, and 3x3 Word Obstruction in Lean 4'
+authors:
+- family-names: Kocupyr
+  given-names: Romain
+license: Apache-2.0
+date-released: '2026-12-13'
+keywords:
+- Lean 4
+- formal verification
+- Mathlib
+- Palomar Registry
+- math-ph
+- math.FA
+- quant-ph
+- 15A42
+- 15A45
+- 81P45
+version: v1.0.0
+repository-code: https://github.com/RoaminS/oqp40-bmv-lower-lean4
+url: https://github.com/RoaminS/oqp40-bmv-lower-lean4

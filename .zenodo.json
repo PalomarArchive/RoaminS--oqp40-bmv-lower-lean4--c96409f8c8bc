@@ -1,0 +1,99 @@
+{
+  "title": "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices min(n,m) <= 2 and d <= 2, and 3x3 Word Obstruction in Lean 4",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0) formalization of 10 comparator-checked theorems under namespace OpenQuantumProblem40, using verbatim definitions wordTraceSum and wordTraceAverage from google-deepmind/formal-conjectures (FormalConjectures/OpenQuantumProblems/40.lean). Establishes: (1) the general power Golden-Thompson / Araki-Lieb-Thirring inequality tr(exp(k(X + Y))) <= tr((exp X exp Y)^k) for all dimensions d and integers k >= 1 via reflection positivity on 2k-words and a derivative-matched Lie-Trotter limit, together with its fractional positive-definite form tr(exp(n log A + m log B)) <= tr((A^(n/m) B)^m); (2) both complete infinite slices of OpenQuantumProblem40.refined_bmv.parts.lower—namely min(n, m) <= 2 for arbitrary dimension d (including the stronger word-by-word bound for every (n, 2) word and wordTraceAverage_comm) and d <= 2 for arbitrary n, m—plus the general-dimension eigenbasis-nonnegative slice, all unified through a closed-path tangent inequality (exp(u) >= 1 + u) in an eigenbasis of A; and (3) the sharp boundary obstruction at the first case outside both slices (d = 3, n = m = 3), witnessed by explicit integer positive definite 3x3 matrices A, B at t = 13 with Re tr(A^2 B^2 A B) = -133 < 0 < tr(exp(3 log A + 3 log B)) and Re tr((AB)^3) = 36 > 0. The general lower bound for d >= 3 and min(n, m) >= 3 remains open, and Daniel Hagele's d = 3 rational Bernstein certificates (arXiv:2611.00129) are not formalized here; no claim of informal mathematical priority is made.",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Mathlib",
+    "Palomar Registry",
+    "math-ph",
+    "math.FA",
+    "quant-ph",
+    "15A42",
+    "15A45",
+    "81P45"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.1063/1.522463",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1103/PhysRev.137.B1127",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1063/1.1704727",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1023/B:JOSS.0000019811.15510.27",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1007/s11511-013-0104-z",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "arxiv",
+      "identifier": "arXiv:2603.19927",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "arxiv",
+      "identifier": "arXiv:2611.00129",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/40.lean",
+      "relation": "cites"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/RoaminS/oqp40-bmv-lower-lean4/blob/main/paper/PAPER_NOTE.pdf",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-workingpaper"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000018&version=1",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000009&version=1",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Lean toolchain: leanprover/lean4:v4.36.0. Comparator-verified declarations: 10."
+}

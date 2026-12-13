@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices min(n,m) <= 2 and d <= 2, and 3x3 Word Obstruction in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0) formalization of 10 comparator-checked theorems under
+    namespace OpenQuantumProblem40, using verbatim definitions wordTraceSum and
+    wordTraceAverage from google-deepmind/formal-conjectures
+    (FormalConjectures/OpenQuantumProblems/40.lean). Establishes: (1) the general power
+    Golden-Thompson / Araki-Lieb-Thirring inequality tr(exp(k(X + Y))) <= tr((exp X exp Y)^k)
+    for all dimensions d and integers k >= 1 via reflection positivity on 2k-words and a
+    derivative-matched Lie-Trotter limit, together with its fractional positive-definite form
+    tr(exp(n log A + m log B)) <= tr((A^(n/m) B)^m); (2) both complete infinite slices of
+    OpenQuantumProblem40.refined_bmv.parts.lower—namely min(n, m) <= 2 for arbitrary dimension
+    d (including the stronger word-by-word bound for every (n, 2) word and wordTraceAverage_comm)
+    and d <= 2 for arbitrary n, m—plus the general-dimension eigenbasis-nonnegative slice, all
+    unified through a closed-path tangent inequality (exp(u) >= 1 + u) in an eigenbasis of A;
+    and (3) the sharp boundary obstruction at the first case outside both slices (d = 3,
+    n = m = 3), witnessed by explicit integer positive definite 3x3 matrices A, B at t = 13
+    with Re tr(A^2 B^2 A B) = -133 < 0 < tr(exp(3 log A + 3 log B)) and Re tr((AB)^3) = 36 > 0.
+    The general lower bound for d >= 3 and min(n, m) >= 3 remains open, and Daniel Hagele's
+    d = 3 rational Bernstein certificates (arXiv:2611.00129) are not formalized here; no claim
+    of informal mathematical priority is made.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["math-ph", "math.FA", "quant-ph"]
+  msc2020: ["15A42", "15A45", "81P45"]
+
+sources:
+  - title: "Monotonic converging variational approximations to the functional integrals in quantum statistical mechanics"
+    authors: ["Daniel Bessis", "Pierre Moussa", "Marcel Villani"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1063/1.522463"
+  - title: "Lower bounds for the Helmholtz function"
+    authors: ["Sidney Golden"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1103/PhysRev.137.B1127"
+  - title: "Inequality with applications in statistical mechanics"
+    authors: ["Colin J. Thompson"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1063/1.1704727"
+  - title: "Equivalent forms of a conjecture of Bessis, Moussa, and Villani"
+    authors: ["Elliott H. Lieb", "Robert Seiringer"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1023/B:JOSS.0000019811.15510.27"
+  - title: "Proof of the BMV conjecture"
+    authors: ["Herbert R. Stahl"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1007/s11511-013-0104-z"
+  - title: "One-parameter counterexamples to the refined Bessis-Moussa-Villani conjecture"
+    authors: ["Hyunho Cha", "Jungwoo Lee"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:2603.19927"
+  - title: "On the lower bound of the refined Bessis-Moussa-Villani conjecture: proof of the cases S_{6,3} and S_{7,3} for 3x3 matrices"
+    authors: ["Daniel Hägele"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:2611.00129"
+  - title: "Formal Conjectures: OpenQuantumProblems/40.lean"
+    authors: ["The Formal Conjectures Authors"]
+    type: "software"
+    relationship: "background"
+    identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/40.lean"
+    license: "Apache-2.0"
+  - title: "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices, and Sharp 3x3 Obstruction in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)"
+    authors: ["Romain Kocupyr"]
+    type: "paper"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/oqp40-bmv-lower-lean4/blob/main/paper/PAPER_NOTE.pdf"
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000018&version=1"
+    relationship: "independent"
+    note: >-
+      Earlier Palomar-registered Lean 4 formalization by Wentao Li of the n = m = 1 Golden-Thompson
+      variant OpenQuantumProblem40.refined_bmv.variants.golden_thompson. Our repository proves
+      golden_thompson_pow for arbitrary integer k >= 1 independently (without importing that
+      formalization) via reflection positivity on 2k-words and derivative-matched Lie-Trotter,
+      and establishes alt_golden_thompson, both infinite slices min(n, m) <= 2 and d <= 2, the
+      eigenbasis-nonnegative slice, and the 3x3 boundary obstruction separately.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000009&version=1"
+    relationship: "independent"
+    note: >-
+      Companion Palomar entry refuting the upper-bound half OpenQuantumProblem40.refined_bmv.parts.upper.
+      Our repository addresses the complementary lower-bound half refined_bmv.parts.lower.
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Definitions OpenQuantumProblem40.wordTraceSum and OpenQuantumProblem40.wordTraceAverage are
+      copied verbatim from FormalConjectures/OpenQuantumProblems/40.lean (Apache-2.0).
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + Astra (Codex) + formal-ag-forge + lean-colab-mcp"
+      models:
+        - "Gemini"
+        - "Codex"
+  tool_setup: >-
+    Proof design, reflection-positivity and closed-path tangent formalization in Lean 4 v4.36.0
+    / Mathlib fc4f59e5, standalone Python exact-integer / 50-digit mpmath / mutation verification,
+    canonical axiom audit, and comparator verification directed by Romain Kocupyr using
+    Antigravity (Gemini) and Astra (Codex).
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies 10 comparator declarations in Lean 4 v4.36.0 (Challenge.lean / Solution.lean)
+    under namespace OpenQuantumProblem40: golden_thompson_pow, alt_golden_thompson,
+    wordTraceAverage_comm, refined_bmv_lower_zero_right, refined_bmv_lower_one_right,
+    refined_bmv_lower_two_right_word, refined_bmv_lower_min_le_two,
+    refined_bmv_lower_nonneg_eigenbasis, refined_bmv_lower_dim_le_two, and
+    word_lower_bound_fails_dim3_three_three. Definitions wordTraceSum and wordTraceAverage
+    match FormalConjectures/OpenQuantumProblems/40.lean verbatim. The general lower bound for
+    d >= 3 and min(n, m) >= 3 remains open, and Hagele's d = 3 rational Bernstein certificates
+    (arXiv:2611.00129) are not formalized here. The standalone Python verification suite in
+    deliverable/verify_oqp40_lower.py (including 50-digit mpmath evaluation of tr exp(3 log A +
+    3 log B) ~ 34.867673 < 36) is outside Lean verification; Lean certifies -133 < 0 < tr exp(...)
+    and 0 < 36. Zero sorry_count and empty axioms refer specifically to the checked proof modules
+    (Solution.lean, OQP40Lower.lean, OQP40Lower/*.lean), which compile with zero warnings;
+    Challenge.lean intentionally contains 10 deliberate sorry stubs as the Palomar comparator
+    audit surface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

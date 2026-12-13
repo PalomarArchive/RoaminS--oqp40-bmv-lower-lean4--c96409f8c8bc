@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text>
+    <body>
+      <listBibl>
+        <biblFull>
+          <titleStmt>
+            <title xml:lang="en">Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices min(n,m) &lt;= 2 and d &lt;= 2, and 3x3 Word Obstruction in Lean 4</title>
+            <author role="aut">
+              <persName>
+                <forename type="first">Romain</forename>
+                <surname>Kocupyr</surname>
+              </persName>
+              <email>rkocupyr@gmail.com</email>
+            </author>
+          </titleStmt>
+          <publicationStmt>
+            <availability>
+              <licence target="https://spdx.org/licenses/Apache-2.0">Apache-2.0</licence>
+            </availability>
+          </publicationStmt>
+          <notesStmt>
+            <note type="commentary">Machine-checked Lean 4.36.0 formalization assisted by AI proof agents (Codex/Gemini) and verified deterministically by the Lean 4 kernel and comparator.</note>
+            <note type="url">https://github.com/RoaminS/oqp40-bmv-lower-lean4</note>
+          </notesStmt>
+          <sourceDesc>
+            <biblStruct>
+              <analytic>
+                <title xml:lang="en">Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices min(n,m) &lt;= 2 and d &lt;= 2, and 3x3 Word Obstruction in Lean 4</title>
+              </analytic>
+              <monogr>
+                <imprint>
+                  <date type="datePub">2026-12-13</date>
+                </imprint>
+              </monogr>
+            </biblStruct>
+          </sourceDesc>
+          <profileDesc>
+            <langUsage>
+              <language ident="en">English</language>
+            </langUsage>
+            <textClass>
+              <keywords scheme="author">
+                <term xml:lang="en">Lean 4</term>
+                <term xml:lang="en">Formal Verification</term>
+                <term xml:lang="en">Mathlib</term>
+                <term xml:lang="en">Palomar Registry</term>
+                <term xml:lang="en">math-ph</term>
+                <term xml:lang="en">math.FA</term>
+                <term xml:lang="en">quant-ph</term>
+              </keywords>
+              <classCode scheme="halDomain" n="math.math-fa"/>
+              <classCode scheme="halDomain" n="phys.qphy"/>
+              <classCode scheme="halTypology" n="UNDEFINED">Preprint</classCode>
+            </textClass>
+            <abstract xml:lang="en">We present a self-contained Lean 4 (v4.36.0) formalization of ten comparator-checked theorems addressing the lower-bound half of Open Quantum Problem 40 (OpenQuantumProblem40. refined_ bmv. parts. lower in google-deepmind/ formal-conjectures), using verbatim definitions wordTraceSum and wordTraceAverage. First, we prove the general power Golden--Thompson / Araki--Lieb--Thirring inequality $\RePart\tr\exp(k(X+Y)) \le \RePart\tr((\exp X \exp Y)^k)$ for all Hermitian matrices $X, Y \in M_d(\C)$ and integers $k \ge 1$ via reflection positivity on words of length $2k$ and a derivative-matched Lie--Trotter product limit, together with its fractional positive-definite form $\RePart\tr\exp(n\log A + m\log B) \le \RePart\tr((A^{n/m}B)^m)$. Second, through a unified tangent inequality ($\exp u \ge 1 + u$) on closed matrix paths in a unitary eigenbasis of $A$, we certify both complete infinite slices of the refined BMV lower bound: $\min(n, m) \le 2$ in arbitrary dimension $d$ (with a stronger word-by-word bound for every $(n, 2)$ word) and $d \le 2$ for arbitrary $n, m \in \N$, alongside the general-dimension eigenbasis-nonnegative slice. Third, we certify an explicit integer positive definite $3 \times 3$ boundary obstruction at $(d, n, m) = (3, 3, 3)$ satisfying $\RePart\tr(A^2 B^2 A B) = -133 &lt; 0 &lt; \RePart\tr\exp(3\log A + 3\log B)$ and $\RePart\tr((AB)^3) = 36 &gt; 0$, proving that word-by-word positivity fails strictly at the first case outside both slices. The general case $d \ge 3$, $\min(n, m) \ge 3$ remains open, and no claim of informal priority is made over prior paper proofs (notably H\&quot;agele \cite{Hagele2026}). All ten declarations compile with zero sorry, zero warnings in proof modules, and exclusively standard Lean axioms.</abstract>
+          </profileDesc>
+        </biblFull>
+      </listBibl>
+    </body>
+  </text>
+</TEI>

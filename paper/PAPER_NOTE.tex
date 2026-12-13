@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage[margin=2.2cm]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{Open Quantum Problem 40 (Refined BMV Lower Bound):\\
+Power Golden--Thompson, Infinite Slices, and a Sharp $3 \times 3$\\
+Word Obstruction in Lean~4}
+\author{Romain Kocupyr\\
+\texttt{rkocupyr@gmail.com}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained Lean~4 (\texttt{v4.36.0}) formalization of ten comparator-checked
+theorems addressing the lower-bound half of Open Quantum Problem~40
+(\texttt{OpenQuantumProblem40.\allowbreak refined\_\allowbreak bmv.\allowbreak parts.\allowbreak lower}
+in \texttt{google-deepmind/\allowbreak formal-conjectures}), using verbatim definitions
+\texttt{wordTraceSum} and \texttt{wordTraceAverage}. First, we prove the general power
+Golden--Thompson / Araki--Lieb--Thirring inequality
+$\RePart\tr\exp(k(X+Y)) \le \RePart\tr((\exp X \exp Y)^k)$ for all Hermitian matrices
+$X, Y \in M_d(\C)$ and integers $k \ge 1$ via reflection positivity on words of length $2k$
+and a derivative-matched Lie--Trotter product limit, together with its fractional
+positive-definite form $\RePart\tr\exp(n\log A + m\log B) \le \RePart\tr((A^{n/m}B)^m)$.
+Second, through a unified tangent inequality ($\exp u \ge 1 + u$) on closed matrix paths in
+a unitary eigenbasis of $A$, we certify both complete infinite slices of the refined BMV
+lower bound: $\min(n, m) \le 2$ in arbitrary dimension $d$ (with a stronger word-by-word
+bound for every $(n, 2)$ word) and $d \le 2$ for arbitrary $n, m \in \N$, alongside the
+general-dimension eigenbasis-nonnegative slice. Third, we certify an explicit integer
+positive definite $3 \times 3$ boundary obstruction at $(d, n, m) = (3, 3, 3)$ satisfying
+$\RePart\tr(A^2 B^2 A B) = -133 < 0 < \RePart\tr\exp(3\log A + 3\log B)$ and
+$\RePart\tr((AB)^3) = 36 > 0$, proving that word-by-word positivity fails strictly at the
+first case outside both slices. The general case $d \ge 3$, $\min(n, m) \ge 3$ remains open,
+and no claim of informal priority is made over prior paper proofs (notably
+H\"agele~\cite{Hagele2026}). All ten declarations compile with zero \texttt{sorry}, zero
+warnings in proof modules, and exclusively standard Lean axioms.
+\end{abstract}
+
+\section{Introduction and Verbatim Definitions}
+
+Following Lieb and Seiringer~\cite{LiebSeiringer2004} and Stahl's proof~\cite{Stahl2013} of
+the Bessis--Moussa--Villani (BMV) conjecture~\cite{BMV1975}, Open Quantum Problem~40 asks
+whether the word-trace average over all $\binom{n+m}{n}$ matrix words with $n$ letters $A$
+and $m$ letters $B$ (for positive definite $A, B \in M_d(\C)$) is bracketed between
+$\tr\exp(n\log A + m\log B)$ and $\tr(A^n B^m)$. In
+\texttt{FormalConjectures/\allowbreak OpenQuantumProblems/\allowbreak 40.lean}, the word sum
+and word average are defined verbatim as
+\begin{align*}
+  \texttt{wordTraceSum}(A, B, n, m)
+  &:= \sum_{\substack{w : \mathrm{Fin}(n+m) \to \mathrm{Bool}\\ |\{i : w(i) = \mathrm{true}\}| = n}}
+     \tr\Bigl(\prod_{i=0}^{n+m-1} W_i(w)\Bigr), \\
+  p_{n,m}(A, B)
+  &:= \frac{\texttt{wordTraceSum}(A, B, n, m)}{\binom{n+m}{n}},
+\end{align*}
+where $W_i(w) = A$ if $w(i) = \mathrm{true}$ and $B$ otherwise.
+
+While the upper bound $p_{n,m}(A, B) \le \tr(A^n B^m)$ has been refuted for $3 \times 3$
+matrices~\cite{ChaLee2026,PalomarUpper2026}, the lower bound
+\begin{equation}\label{eq:oqp40-lower}
+  \RePart\tr\exp(n\log A + m\log B) \;\le\; \RePart\bigl(p_{n,m}(A, B)\bigr)
+\end{equation}
+remains open in full generality ($d \ge 3$, $\min(n, m) \ge 3$). Previously, Wentao
+Li~\cite{PalomarGT2026} registered a Lean~4 formalization of the $n = m = 1$
+Golden--Thompson case~\cite{Golden1965,Thompson1965} on Palomar, and
+H\"agele~\cite{Hagele2026} gave an informal proof of both infinite slices
+$\min(n, m) \le 2$ and $d \le 2$ together with rational Bernstein certificates for
+$d = 3, n + m \le 7$. Our contribution is an independent, self-contained Lean~4
+(\texttt{v4.36.0}) certification of the general power Golden--Thompson inequality
+($\forall k \ge 1$), both infinite slices, the eigenbasis-nonnegative slice, and the sharp
+$3 \times 3$ word-by-word obstruction. H\"agele's $d = 3$ Bernstein certificate is not
+formalized here.
+
+\section{Power Golden--Thompson via Reflection and Lie--Trotter}
+
+Rather than introducing compound matrices or log-majorization, the Lean modules
+\texttt{OQP40Lower/\allowbreak Majorization.lean} and
+\texttt{OQP40Lower/\allowbreak GoldenThompsonPow.lean} establish the dyadic trace step
+directly by reflection positivity on words of length $2k$, avoiding any diagonalizability
+hypothesis on $PQ$.
+
+\begin{lemma}[Reflection Bound and Extremal Alternating Word]\label{lem:reflection}
+For all $A, B \in M_d(\C)$,
+\[
+  2\,\RePart\tr(AB) \;\le\; \RePart\tr(A^* A) + \RePart\tr(B B^*),
+\]
+and for every $X \in M_d(\C)$ and integer $k \ge 1$,
+\[
+  \RePart\tr(X^{2k}) \;\le\; \RePart\tr\bigl((X X^*)^k\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Positivity of $(A - B^*)^*(A - B^*) \succeq 0$ gives
+$0 \le \RePart\tr(A^*A - A^*B^* - BA + BB^*)$, yielding the first inequality via
+$\tr(A^*B^*) = \overline{\tr(BA)}$ and cyclicity $\tr(AB) = \tr(BA)$
+(\texttt{Reflection.\allowbreak reflect\_\allowbreak le}).
+Next, let $M := \max_{|l| = 2k} \RePart\tr(\mathrm{ev}_X(l))$ over all $2^{2k}$ binary words
+$l$ evaluated with letters $X$ and $X^*$. Whenever a maximizing word splits as
+$l = u \mathbin{\Vert} v$ with $|u| = |v| = k$, the reflection inequality forces both
+$\mathrm{rev}(u)\mathbin{\Vert} u$ and $v \mathbin{\Vert} \mathrm{rev}(v)$ to attain $M$
+(\texttt{Reflection.\allowbreak max\_\allowbreak reflect}), where $\mathrm{rev}$ reverses the
+list and flips each letter between $X$ and $X^*$. By induction on $r < k$, cyclically
+rotating the reflected half places an alternating prefix $\mathrm{alt}(b, r+1)$ of length
+$r+1$ at the head of a maximizing word. At $r = k - 1$, one final reflection yields
+$M = \RePart\tr((\mathrm{letter}_X(b)\,\mathrm{letter}_X(b)^*)^k) = \RePart\tr((X X^*)^k)$
+(\texttt{Reflection.\allowbreak extremum}).
+\end{proof}
+
+Setting $X = PQ$ for positive definite $P, Q \succ 0$ yields
+$\RePart\tr((PQ)^{2k}) \le \RePart\tr((P^2 Q^2)^k)$
+(\texttt{trace\_\allowbreak mul\_\allowbreak two\_\allowbreak pow\_\allowbreak le}),
+and induction over $r \in \N$ yields the dyadic bound
+\begin{equation}\label{eq:dyadic}
+  \RePart\tr\bigl((PQ)^{k\,2^r}\bigr) \;\le\; \RePart\tr\bigl((P^{2^r} Q^{2^r})^k\bigr).
+\end{equation}
+
+\begin{theorem}[Power Golden--Thompson and Fractional Form]\label{thm:gt-pow}
+For all $d \in \N$, $k \ge 1$, and Hermitian $X, Y \in M_d(\C)$,
+\[
+  \RePart\tr\exp\bigl(k(X + Y)\bigr) \;\le\; \RePart\tr\bigl((\exp X \exp Y)^k\bigr)
+\]
+(\texttt{golden\_\allowbreak thompson\_\allowbreak pow}).
+Consequently, for all $A, B \succ 0$ and $n \ge 0, m \ge 1$,
+\[
+  \RePart\tr\exp(n\log A + m\log B) \;\le\; \RePart\tr\bigl((A^{n/m} B)^m\bigr)
+\]
+(\texttt{alt\_\allowbreak golden\_\allowbreak thompson}).
+\end{theorem}
+
+\begin{proof}
+Consider $F(t) = \exp(tX)\exp(tY)$ and $G(t) = \exp(t(X+Y))$ in the L2-operator-normed
+matrix algebra $M_d(\C)$. Both satisfy $F(0) = G(0) = I$ and have first derivative
+$Z = X + Y$ at $t = 0$. Therefore $m(F(1/m) - G(1/m)) \to 0$ as $m \to \infty$
+(\texttt{slope\_\allowbreak seq}), while for $C = \|Z\| + 1$ eventually
+$\|F(1/m)\|, \|G(1/m)\| \le \exp(C/m)$ (\texttt{step\_\allowbreak bound}). The normed-ring
+telescoping bound $\|U^m - V^m\| \le m M^m \|U - V\|$
+(\texttt{norm\_\allowbreak pow\_\allowbreak sub\_\allowbreak pow\_\allowbreak le}) forces
+$F(1/m)^m - G(1/m)^m \to 0$ (\texttt{first\_\allowbreak order\_\allowbreak limit},
+\texttt{lie\_\allowbreak trotter\_\allowbreak tendsto}). Applying~\eqref{eq:dyadic} to
+$P = \exp(2^{-r} X)$ and $Q = \exp(2^{-r} Y)$ and letting $r \to \infty$ by continuity of
+trace and matrix power proves \texttt{golden\_\allowbreak thompson\_\allowbreak pow}.
+Substituting $k = m$, $X = (n/m)\log A$, and $Y = \log B$ gives
+\texttt{alt\_\allowbreak golden\_\allowbreak thompson}.
+\end{proof}
+
+\section{Closed-Path Tangent Inequality and Both Infinite Slices}
+
+The module \texttt{OQP40Lower/\allowbreak Paths.lean} unifies all word-by-word lower bounds
+for $m > 0$. Diagonalize $A = U \operatorname{diag}(e^{v_i}) U^*$ with $U$ unitary and
+$v_i = \log \lambda_i \in \R$, set $C = U^* B U \succ 0$, $t = n/m$, and
+$P = \operatorname{diag}(e^{tv_i}) C$. Define the recursive path-positivity predicate
+$\mathrm{good}_C(m, i, j, z)$ asserting that every $m$-step walk
+$i = i_0 \to i_1 \to \dots \to i_m = j$ returning to $j = i$ satisfies
+$\RePart(z \prod_{r=0}^{m-1} C_{i_r i_{r+1}}) \ge 0$.
+
+\begin{proposition}[Closed-Path Tangent Comparison]\label{prop:paths}
+Let $l \in \mathrm{List}\;\mathrm{Bool}$ have $n$ entries \texttt{true} and $m > 0$ entries
+\texttt{false}. If $\mathrm{good}_C(m, i, i, 1)$ holds for every $i \in \mathrm{Fin}\;d$, then
+\[
+  \RePart\tr\bigl((A^{n/m} B)^m\bigr) \;=\; \RePart\tr(P^m) \;\le\; \RePart\tr\bigl(\mathrm{word}(A, B, l)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Define recursively a matrix correction $\delta(L, P, t, l)$ with $L = \operatorname{diag}(v)$
+by $\delta(\text{nil}) = 0$, $\delta(\mathrm{true}::l) = L P^{\#_{\mathrm{false}}(l)} + \delta(l)$,
+and $\delta(\mathrm{false}::l) = P\,\delta(l) - t L P^{\#_{\mathrm{false}}(l) + 1}$.
+Induction on $l$ using $\exp(u) \ge 1 + u$ (\texttt{Paths.\allowbreak tangent}) yields, at $u = 0$
+and $z = 1$,
+\[
+  \RePart\bigl((P^m)_{ii}\bigr) + \RePart\bigl(\delta(L, P, t, l)_{ii}\bigr)
+  \;\le\; \RePart\bigl(\mathrm{word}(\operatorname{diag}(e^{v_i}), C, l)_{ii}\bigr)
+\]
+for every $i$. Summing over $i$ gives $\RePart\tr(P^m) + \RePart\tr(\delta(L, P, t, l)) \le
+\RePart\tr(\mathrm{word}(A, B, l))$. By a separate induction using cyclicity of trace
+(\texttt{Paths.\allowbreak linear\_\allowbreak trace}),
+$\RePart\tr(\delta(L, P, t, l)) = (n - m t)\,\RePart\tr(L P^m) = 0$ at $t = n/m$, completing
+the proof (\texttt{Paths.\allowbreak compare}).
+\end{proof}
+
+The predicate $\mathrm{good}_C(m, i, i, 1)$ is then verified in three cases:
+\begin{enumerate}
+  \item \textbf{Short paths ($m \le 2$, arbitrary $d$):} for $m = 1$, $C_{ii} \ge 0$; for
+        $m = 2$, $C_{ij} C_{ji} = |C_{ij}|^2 \ge 0$ (\texttt{Paths.\allowbreak short}).
+        Together with the exact $m = 0$ identity
+        (\texttt{refined\_\allowbreak bmv\_\allowbreak lower\_\allowbreak zero\_\allowbreak right})
+        and bit-complementation symmetry $p_{n,m}(A, B) = p_{m,n}(B, A)$
+        (\texttt{wordTraceAverage\_\allowbreak comm}), this certifies
+        \texttt{refined\_\allowbreak bmv\_\allowbreak lower\_\allowbreak one\_\allowbreak right},
+        the word-by-word bound
+        \texttt{refined\_\allowbreak bmv\_\allowbreak lower\_\allowbreak two\_\allowbreak right\_\allowbreak word},
+        and the complete slice
+        \texttt{refined\_\allowbreak bmv\_\allowbreak lower\_\allowbreak min\_\allowbreak le\_\allowbreak two}.
+  \item \textbf{Eigenbasis-nonnegative ($C_{ij} \in \R_{\ge 0}$, arbitrary $d, n, m$):}
+        direct induction on $m$ (\texttt{Paths.\allowbreak nonnegative}), certifying
+        \texttt{refined\_\allowbreak bmv\_\allowbreak lower\_\allowbreak nonneg\_\allowbreak eigenbasis}.
+  \item \textbf{Low dimension ($d \le 2$, arbitrary $n, m$):} induction on path length
+        maintaining the invariant $\mathrm{good}_C(r, i, j, a)$ when $i = j$ and
+        $\mathrm{good}_C(r, i, j, a C_{ji})$ when $i \neq j$ (\texttt{Paths.\allowbreak small}):
+        since $d \le 2$, every step from $i \neq j$ either stays at $i$ (multiplying by
+        $C_{ii} \ge 0$) or returns to $j$ (forming $C_{ji} C_{ij} = |C_{ij}|^2 \ge 0$).
+        This certifies the complete slice
+        \texttt{refined\_\allowbreak bmv\_\allowbreak lower\_\allowbreak dim\_\allowbreak le\_\allowbreak two}.
+\end{enumerate}
+
+\section{Sharp Boundary Obstruction at \texorpdfstring{$(d = 3, n = 3, m = 3)$}{(d = 3, n = 3, m = 3)}}
+
+The very first parameter tuple outside both certified infinite slices is $d = 3, n = 3, m = 3$.
+In \texttt{OQP40Lower/\allowbreak Obstruction.lean}, we take the integer unit upper-triangular
+matrix at $t = 13$,
+\[
+  V = \begin{pmatrix} 1 & 13 & 78 \\ 0 & 1 & 13 \\ 0 & 0 & 1 \end{pmatrix},
+  \qquad
+  V^{-1} = \begin{pmatrix} 1 & -13 & 91 \\ 0 & 1 & -13 \\ 0 & 0 & 1 \end{pmatrix},
+\]
+and set $A = V^{-T}\operatorname{diag}(1, 2, 3) V^{-1}$ and $B = V V^T$, explicitly
+\[
+  A = \begin{pmatrix} 1 & -13 & 91 \\ -13 & 171 & -1209 \\ 91 & -1209 & 8622 \end{pmatrix},
+  \qquad
+  B = \begin{pmatrix} 6254 & 1027 & 78 \\ 1027 & 170 & 13 \\ 78 & 13 & 1 \end{pmatrix}.
+\]
+Both $A$ and $B$ are certified positive definite via congruence from $\operatorname{diag}(1,2,3)$
+and $I_3$. Exact arithmetic in Lean certifies
+$\RePart\tr(A^2 B^2 A B) = -133 < 0 < \RePart\tr\exp(3\log A + 3\log B)$ and
+$\RePart\tr((AB)^3) = 36 > 0$
+(\texttt{word\_\allowbreak lower\_\allowbreak bound\_\allowbreak fails\_\allowbreak dim3\_\allowbreak three\_\allowbreak three}),
+confirming that the word-by-word inequality fails strictly outside both slices.
+
+\section{Summary of Certified Declarations and Verification}
+
+Table~\ref{tab:decls} summarizes all ten comparator-checked declarations compiled under Lean~4
+(\texttt{v4.36.0}, Mathlib \texttt{fc4f59e5}). All proof modules compile with zero
+\texttt{sorry}, zero compiler warnings, and exclusively the standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+\# & Declaration (\texttt{OpenQuantumProblem40.*}) & Scope / Statement \\
+\midrule
+1 & \texttt{golden\_thompson\_pow} & $\RePart\tr\exp(k(X+Y)) \le \RePart\tr((\exp X \exp Y)^k)$, $\forall d, k \ge 1$ \\
+2 & \texttt{alt\_golden\_thompson} & $\RePart\tr\exp(n\log A + m\log B) \le \RePart\tr((A^{n/m}B)^m)$, $\forall d, m \ge 1$ \\
+3 & \texttt{wordTraceAverage\_comm} & Symmetry $p_{n,m}(A, B) = p_{m,n}(B, A)$ \\
+4 & \texttt{refined\_bmv\_lower\_zero\_right} & Exact $m = 0$ case ($\forall d, n$) \\
+5 & \texttt{refined\_bmv\_lower\_one\_right} & Case $m = 1$ ($\forall d, n$) \\
+6 & \texttt{refined\_bmv\_lower\_two\_right\_word} & Word-by-word bound for every $(n, 2)$ word ($\forall d$) \\
+7 & \texttt{refined\_bmv\_lower\_min\_le\_two} & Complete infinite slice $\min(n, m) \le 2$ ($\forall d$) \\
+8 & \texttt{refined\_bmv\_lower\_nonneg\_eigenbasis} & Eigenbasis-nonnegative slice ($\forall d, n, m$) \\
+9 & \texttt{refined\_bmv\_lower\_dim\_le\_two} & Complete infinite slice $d \le 2$ ($\forall n, m$) \\
+10 & \texttt{word\_lower\_bound\_fails\_dim3\_three\_three} & $3 \times 3$ obstruction at $t = 13$: $\tr(A^2B^2AB) = -133 < 0 < \tr\exp(\dots)$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparator-checked declarations in \texttt{Challenge.lean} / \texttt{Solution.lean}.}
+\label{tab:decls}
+\end{table}
+
+Outside Lean, \texttt{deliverable/\allowbreak verify\_\allowbreak oqp40\_\allowbreak lower.py}
+independently checks 450 power Golden--Thompson and dyadic reflection cases, 3,400 individual
+word traces for $\min(n, m) \le 2$, 5,580 word traces for $d = 2$ and eigenbasis-nonnegative
+matrices, the complete exact integer enumeration of all 20 words for $t = 13$
+($12 \times (-133)$, $2 \times 36$, $6 \times 8{,}681{,}772{,}382$, giving
+$p_{3,3} = 13{,}022{,}658{,}192 / 5$), a 50-digit \texttt{mpmath} evaluation
+$\tr\exp(3\log A + 3\log B) \approx 34.867673 < 36$ (numerical check only), and 12 guarded
+adversarial mutations.
+
+\begin{thebibliography}{9}
+
+\bibitem{BMV1975}
+D.~Bessis, P.~Moussa, and M.~Villani,
+\emph{Monotonic converging variational approximations to the functional integrals in quantum
+statistical mechanics},
+J. Math. Phys. \textbf{16} (1975), 2318--2325.
+\url{https://doi.org/10.1063/1.522463}
+
+\bibitem{Golden1965}
+S.~Golden,
+\emph{Lower bounds for the Helmholtz function},
+Phys. Rev. \textbf{137} (1965), B1127--B1128.
+\url{https://doi.org/10.1103/PhysRev.137.B1127}
+
+\bibitem{Thompson1965}
+C.~J.~Thompson,
+\emph{Inequality with applications in statistical mechanics},
+J. Math. Phys. \textbf{6} (1965), 1812--1813.
+\url{https://doi.org/10.1063/1.1704727}
+
+\bibitem{LiebSeiringer2004}
+E.~H.~Lieb and R.~Seiringer,
+\emph{Equivalent forms of a conjecture of Bessis, Moussa, and Villani},
+J. Stat. Phys. \textbf{115} (2004), 185--190.
+\url{https://doi.org/10.1023/B:JOSS.0000019811.15510.27}
+
+\bibitem{Stahl2013}
+H.~R.~Stahl,
+\emph{Proof of the BMV conjecture},
+Acta Math. \textbf{211} (2013), 255--290.
+\url{https://doi.org/10.1007/s11511-013-0104-z}
+
+\bibitem{ChaLee2026}
+H.~Cha and J.~Lee,
+\emph{One-parameter counterexamples to the refined Bessis--Moussa--Villani conjecture},
+preprint (2026), \url{https://arxiv.org/abs/2603.19927}.
+
+\bibitem{Hagele2026}
+D.~H\"agele,
+\emph{On the lower bound of the refined Bessis--Moussa--Villani conjecture: proof of the
+cases $S_{6,3}$ and $S_{7,3}$ for $3 \times 3$ matrices},
+preprint (2026), \url{https://arxiv.org/abs/2611.00129}.
+
+\bibitem{PalomarUpper2026}
+Palomar Registry Entry \texttt{PALOMAR-2026-12-07-000009} (v1),
+\emph{Disproof of the upper bound of Open Quantum Problem 40},
+\url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-07-000009&version=1}.
+
+\bibitem{PalomarGT2026}
+W.~Li,
+Palomar Registry Entry \texttt{PALOMAR-2026-12-08-000018} (v1),
+\emph{Golden--Thompson special case of Open Quantum Problem 40},
+\url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000018&version=1}.
+
+\end{thebibliography}
+
+\end{document}
