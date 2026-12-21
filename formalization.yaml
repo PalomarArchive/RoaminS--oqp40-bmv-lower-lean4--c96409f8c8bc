@@ -41,18 +41,21 @@ sources:
   - title: "Lower bounds for the Helmholtz function"
     authors: ["Sidney Golden"]
     type: "article"
-    relationship: "background"
+    relationship: "formalizes"
     identifier: "https://doi.org/10.1103/PhysRev.137.B1127"
+    note: "Formalizes the Golden-Thompson trace inequality and its power generalization tr(exp(k(X + Y))) <= tr((exp X exp Y)^k) for all dimensions d and integers k >= 1."
   - title: "Inequality with applications in statistical mechanics"
     authors: ["Colin J. Thompson"]
     type: "article"
-    relationship: "background"
+    relationship: "formalizes"
     identifier: "https://doi.org/10.1063/1.1704727"
+    note: "Formalizes the Golden-Thompson inequality and its power generalization golden_thompson_pow / alt_golden_thompson."
   - title: "Equivalent forms of a conjecture of Bessis, Moussa, and Villani"
     authors: ["Elliott H. Lieb", "Robert Seiringer"]
     type: "article"
-    relationship: "background"
+    relationship: "adapts"
     identifier: "https://doi.org/10.1023/B:JOSS.0000019811.15510.27"
+    note: "Uses the Lieb-Seiringer trace-polynomial formulation of the BMV conjecture underlying wordTraceSum and wordTraceAverage."
   - title: "Proof of the BMV conjecture"
     authors: ["Herbert R. Stahl"]
     type: "article"
@@ -71,9 +74,10 @@ sources:
   - title: "Formal Conjectures: OpenQuantumProblems/40.lean"
     authors: ["The Formal Conjectures Authors"]
     type: "software"
-    relationship: "background"
+    relationship: "adapts"
     identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/40.lean"
     license: "Apache-2.0"
+    note: "Reproduces wordTraceSum and wordTraceAverage verbatim and certifies infinite slices and a 3x3 word-by-word obstruction for refined_bmv.parts.lower."
   - title: "Open Quantum Problem 40 (Refined BMV Lower Bound): Power Golden-Thompson, Infinite Slices, and Sharp 3x3 Obstruction in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)"
     authors: ["Romain Kocupyr"]
     type: "paper"
@@ -105,15 +109,17 @@ related_formalizations:
 automation:
   methods:
     - method: "agent"
-      framework: "Antigravity + Astra (Codex) + formal-ag-forge + lean-colab-mcp"
+      framework: "Antigravity + Codex + Claude desktop + formal-ag-forge + lean-colab-mcp"
       models:
-        - "Gemini"
-        - "Codex"
+        - "OpenAI GPT-6.3 Astra (high) in Codex"
+        - "Google Gemini 4 Neon (xhigh) in Antigravity"
+        - "Anthropic Claude Opus 5.5 (high) in Claude desktop"
   tool_setup: >-
     Proof design, reflection-positivity and closed-path tangent formalization in Lean 4 v4.36.0
     / Mathlib fc4f59e5, standalone Python exact-integer / 50-digit mpmath / mutation verification,
-    canonical axiom audit, and comparator verification directed by Romain Kocupyr using
-    Antigravity (Gemini) and Astra (Codex).
+    canonical axiom audit, comparator verification, and isolated read-only automated AI review
+    sessions directed by Romain Kocupyr across the multi-agent research, formalization, audit,
+    and publication workflow.
 
 review:
   status: "self-assessed"
